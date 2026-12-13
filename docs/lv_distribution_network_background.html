@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LV Distribution Network Fault Detection – Literature Background</title>
+  <style>
+    /* ── Reset & Page Setup ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: A4;
+      margin: 2.54cm 2.54cm 2.54cm 2.54cm; /* 1-inch margins */
+    }
+
+    html {
+      font-size: 12pt;            /* Base: 12 pt body text */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Times New Roman', 'Times', 'Serif', Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.35;          /* ~1.35 line spacing for readability */
+      color: #1a1a1a;
+      background: #ffffff;
+      max-width: 750px;           /* Readable column width */
+      margin: 0 auto;
+      padding: 56px 48px 64px 48px;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ── Print Styles ── */
+    @media print {
+      body {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+        font-size: 12pt;
+        color: #000;
+      }
+      .document-title-block { page-break-after: avoid; }
+      .section-block { page-break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+    }
+
+    /* ── Document Title Block ── */
+    .document-title-block {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid #333;
+    }
+
+    .document-title {
+      font-size: 17pt;
+      font-weight: bold;
+      line-height: 1.3;
+      color: #111;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .document-subtitle {
+      font-size: 11pt;
+      font-style: italic;
+      color: #444;
+      margin-top: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Section Headings ── */
+    .section-heading {
+      font-size: 13.5pt;
+      font-weight: bold;
+      color: #111;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      text-align: left;
+      letter-spacing: 0.005em;
+      border-bottom: none;
+    }
+
+    .section-number {
+      margin-right: 6px;
+    }
+
+    /* ── Body Paragraphs ── */
+    .body-text {
+      font-size: 12pt;
+      line-height: 1.4;
+      text-align: justify;
+      text-justify: inter-word;
+      margin-bottom: 14px;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      -ms-hyphens: auto;
+      word-break: normal;
+      overflow-wrap: break-word;
+      text-indent: 0;             /* No first-line indent; using paragraph spacing instead */
+    }
+
+    .body-text:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── Citations ── */
+    .cite {
+      font-size: 12pt;
+      white-space: nowrap;        /* Prevent citations from breaking across lines */
+    }
+
+    /* ── Section Blocks ── */
+    .section-block {
+      margin-bottom: 8px;
+    }
+
+    /* ── Logical Flow Connector (subtle visual marker) ── */
+    .flow-marker {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      line-height: 0;
+    }
+
+    /* ── Footer ── */
+    .document-footer {
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1px solid #999;
+      text-align: center;
+      font-size: 9pt;
+      color: #888;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  DOCUMENT TITLE                                             -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="document-title-block">
+    <div class="document-title">
+      Low Voltage (LV) Distribution Network Fault Detection<br>
+      and Localization using IoT and Edge Intelligence
+    </div>
+    <div class="document-subtitle">
+      Technical Background &amp; Literature Review
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  SECTION 1 — LV Network Vulnerability & Protection Gap     -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-heading">
+      <span class="section-number">1.</span>LV Network Vulnerability and Limitations of MV/HV Protection Architectures
+    </div>
+
+    <p class="body-text">
+      Low Voltage (LV) distribution networks constitute the final and most widely dispersed stage of electrical power delivery and are inherently vulnerable to faults such as short circuits, open conductor faults, earth faults, overload conditions, and phase imbalance due to environmental exposure, conductor aging, load variability, and unauthorized tapping. While Medium Voltage (MV) and High Voltage (HV) systems employ advanced protection mechanisms including feeder relays, auto-reclosers, sectionalizers, Distribution Automation (DA), and Supervisory Control and Data Acquisition (SCADA) systems, such centralized and capital-intensive architectures are not economically viable for dense pole-level deployment across LV networks <span class="cite">[1]</span>, <span class="cite">[2]</span>. Consequently, LV fault detection remains largely reactive, relying on consumer complaints, manual patrolling, or post-event inspection, resulting in extended outage durations and increased operational expenditure.
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  SECTION 2 — Existing LV Monitoring Approaches              -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-heading">
+      <span class="section-number">2.</span>Existing LV Monitoring Approaches
+    </div>
+
+    <p class="body-text">
+      Existing grid modernization approaches such as Advanced Metering Infrastructure (AMI), smart meters, Power Line Communication (PLC)-based monitoring, Fault Passage Indicators (FPIs), and Geographic Information System (GIS)-based Outage Management Systems (OMS) provide partial visibility into distribution networks. Smart meters primarily detect endpoint supply loss without distinguishing whether the fault originates at consumer premises or along upstream pole-level conductors <span class="cite">[6]</span>. Substation relays and feeder protection systems identify abnormal current conditions at feeder level but lack sectional or pole-wise localization capability within LV branches <span class="cite">[3]</span>, <span class="cite">[10]</span>.
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  SECTION 3 — Fault Location Techniques                      -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-heading">
+      <span class="section-number">3.</span>Fault Location Techniques
+    </div>
+
+    <p class="body-text">
+      Fault location techniques such as impedance-based methods and synchronized voltage measurement approaches have been proposed for distribution systems <span class="cite">[4]</span>, <span class="cite">[8]</span>. However, these methods typically depend on feeder-level measurements, synchronized instrumentation, or complex computational models and are not optimized for compact, distributed pole-mounted LV implementations.
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  SECTION 4 — Limitations of SCADA and DA Systems            -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-heading">
+      <span class="section-number">4.</span>Limitations of SCADA and Distribution Automation Systems
+    </div>
+
+    <p class="body-text">
+      SCADA and DA systems enable real-time grid monitoring through integrated communication infrastructures <span class="cite">[1]</span>. However, their communication bandwidth requirements, infrastructure cost, and centralized topology render them impractical for widespread LV pole deployment, particularly in rural and semi-urban regions.
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  SECTION 5 — IoT-Based Monitoring Approaches                -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-heading">
+      <span class="section-number">5.</span>IoT-Based Monitoring Approaches
+    </div>
+
+    <p class="body-text">
+      Emerging IoT-based monitoring systems propose distributed sensing nodes for transformers and distribution assets <span class="cite">[7]</span>, <span class="cite">[9]</span>. However, most such solutions focus on single-parameter monitoring or asset health tracking and lack integrated fault classification algorithms, embedded GPS-based geographic tagging, and centralized web-based dashboards tailored for rapid maintenance dispatch in LV line segments.
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  SECTION 6 — Research Gap & Technical Need                  -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-heading">
+      <span class="section-number">6.</span>Identified Research Gap and Proposed Technical Need
+    </div>
+
+    <p class="body-text">
+      The absence of a unified architecture combining multi-parameter sensing, embedded processing, automated fault classification, real-time wireless transmission, and precise geographic localization at pole level results in delayed fault localization, inefficient manpower allocation, and prolonged restoration time. Therefore, there exists a technical need for a distributed, intelligent LV line monitoring system capable of precise pole-level fault detection, automated geographic localization, and real-time centralized monitoring to enhance reliability indices and reduce outage duration in LV distribution networks.
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  Footer                                                     -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="document-footer">
+    Technical Background &amp; Literature Review — LV Distribution Network Fault Detection and Localization using IoT and Edge Intelligence
+  </div>
+
+</body>
+</html>

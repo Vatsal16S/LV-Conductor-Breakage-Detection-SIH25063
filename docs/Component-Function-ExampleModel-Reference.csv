@@ -1,0 +1,8 @@
+"Component","Function","Example Model","Reference"
+"Rogowski Coil + Integrator","AC current sensing/fault","LEM Rogo, TI PCB ref","https://www.powerelectronictips.com/faq-on-rogowski-coils-for-current-measurement/"
+"Capacitive/Field Sensor","Line presence detection","Custom electrode + op amp","https://www.lem.com/en/rogowski-coil"
+"Earth Leakage/Voltage Probe","Ground touch detection","ELCB module, voltage probe","http://ibercontrel.com/2019/08/06/earth-leakage-circuit-breaker-residual-current-device/"
+"AI Processor (MCU)","Edge analytics/inference","STM32, ESP32, Raspberry Pi","https://www.iiot-world.com/artificial-intelligence-ml/artificial-intelligence/real-time-anomaly-detection-at-the-edge-using-embeddedai-and-iot/"
+"ADC/Analog Front-End","Signal processing","TI ADS131M08, INA828","https://www.ti.com/lit/pdf/tidufe9"
+"Wireless Module","Data communication","Quectel 5G, Semtech LoRa","https://www.iiot-world.com/artificial-intelligence-ml/artificial-intelligence/real-time-anomaly-detection-at-the-edge-using-embeddedai-and-iot/"
+"Battery + Solar Panel","Power supply","2S Li-Ion + mini solar kit","https://www.ijert.org/research/sensor-node-failure-detection-IJERTV4IS040105.pdf"

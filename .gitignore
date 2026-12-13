@@ -1,0 +1,5 @@
+*.slxc
+slprj/
+*.asv
+Thumbs.db
+.DS_Store
